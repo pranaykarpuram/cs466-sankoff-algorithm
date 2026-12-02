@@ -1,0 +1,64 @@
+COX2 coding sequences from NCBI RefSeq nucleotide records.
+Retrieved with E-utilities (rettype=fasta_cds_na) and checked against seq_start/seq_stop.
+COX1 was not used. Its annotated CDS lengths on these same records are:
+  Human: 1542
+  Chimpanzee: 1542
+  Gorilla: 1537
+  Orangutan: 1551
+Those lengths differ, so COX1 columns are not an obvious alignment.
+
+Human
+  organism: Homo sapiens
+  accession: NC_012920.1
+  definition: Homo sapiens mitochondrion, complete genome
+  gene: COX2
+  product: cytochrome c oxidase subunit II
+  protein_id: YP_003024029.1
+  location: 7586..8269
+  length: 684
+
+Chimpanzee
+  organism: Pan troglodytes
+  accession: NC_001643.1
+  definition: Pan troglodytes mitochondrion, complete genome
+  gene: COX2
+  product: cytochrome c oxidase subunit II
+  protein_id: NP_008189.1
+  location: 7003..7686
+  length: 684
+
+Gorilla
+  organism: Gorilla gorilla gorilla
+  accession: NC_011120.1
+  definition: Gorilla gorilla gorilla mitochondrion, complete genome
+  gene: COX2
+  product: cytochrome c oxidase subunit II
+  protein_id: YP_002120662.1
+  location: 7009..7692
+  length: 684
+
+Orangutan
+  organism: Pongo abelii
+  accession: NC_002083.1
+  definition: Pongo abelii mitochondrion, complete genome
+  gene: COX2
+  product: cytochrome c oxidase subunit II
+  protein_id: NP_007838.1
+  location: 7023..7706
+  length: 684
+
+Fixed tree: (((Human,Chimpanzee)HC,Gorilla)HCG,Orangutan)Root;
+Orangutan is the outgroup, then gorilla, then the human-chimpanzee pair.
+This species tree is an input. Sankoff's algorithm does not infer it.
+
+The four coding sequences have the same length and contain no gaps.
+Position i in each sequence is the i-th nucleotide of the annotated COX2 CDS.
+Columns in which all four nucleotides agree are omitted from the character matrix.
+
+Ungapped identity:
+  Human vs Chimpanzee: 619/684
+  Human vs Gorilla: 602/684
+  Human vs Orangutan: 585/684
+  Chimpanzee vs Gorilla: 611/684
+  Chimpanzee vs Orangutan: 586/684
+  Gorilla vs Orangutan: 599/684

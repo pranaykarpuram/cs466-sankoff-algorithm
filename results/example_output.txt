@@ -1,0 +1,68 @@
+Character: mut1
+Parsimony score: 1
+One optimal assignment:
+  Root: 0
+  X: 0
+  A: 0
+  B: 0
+  Y: 1
+  C: 1
+  D: 1
+State changes:
+  Root -> Y (0 -> 1)
+
+DP table mu(v, s):
+  A  0:0  1:inf
+  B  0:0  1:inf
+  X  0:0  1:2
+  C  0:inf  1:0
+  D  0:inf  1:0
+  Y  0:2  1:0
+  Root  0:1  1:1
+
+Character: mut2
+Parsimony score: 1
+One optimal assignment:
+  Root: 0
+  X: 1
+  A: 1
+  B: 1
+  Y: 0
+  C: 0
+  D: 0
+State changes:
+  Root -> X (0 -> 1)
+
+DP table mu(v, s):
+  A  0:inf  1:0
+  B  0:inf  1:0
+  X  0:2  1:0
+  C  0:0  1:inf
+  D  0:0  1:inf
+  Y  0:0  1:2
+  Root  0:1  1:1
+
+Character: mut3
+Parsimony score: 2
+One optimal assignment:
+  Root: 0
+  X: 0
+  A: 0
+  B: 1
+  Y: 0
+  C: 0
+  D: 1
+State changes:
+  X -> B (0 -> 1)
+  Y -> D (0 -> 1)
+
+DP table mu(v, s):
+  A  0:0  1:inf
+  B  0:inf  1:0
+  X  0:1  1:1
+  C  0:0  1:inf
+  D  0:inf  1:0
+  Y  0:1  1:1
+  Root  0:2  1:2
+
+Total parsimony score: 4

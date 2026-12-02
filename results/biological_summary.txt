@@ -1,0 +1,25 @@
+COX2 small parsimony on a fixed great-ape tree
+Tree: (((Human,Chimpanzee)HC,Gorilla)HCG,Orangutan)Root;
+Alphabet: A, C, G, T
+Cost: c(s, t) = 0 if s = t, and 1 otherwise
+Variable columns: 152
+Total parsimony score over variable columns: 172
+
+Displayed column: site_42
+Sankoff score: 1
+Exhaustive minimum: 1
+Number of optimal internal labelings: 1
+Scores agree: True
+Assignment:
+  Root: T
+  HCG: T
+  HC: C
+  Human: C
+  Chimpanzee: C
+  Gorilla: T
+  Orangutan: T
+State changes:
+  HCG -> HC (T -> C)
+
+Constant columns were not included. Their parsimony score is 0.
+The labeling minimizes changes under unit cost. It is not a claim about the true history.
