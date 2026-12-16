@@ -1,9 +1,9 @@
 """
 Small biological demonstration on real COX2 coding sequences.
 
-Four RefSeq mitochondrial genomes are downloaded from NCBI. The annotated
-COX2 coding sequence is taken from each genome. These four sequences have
-the same length, so column i is the same CDS position in every species.
+By default the script scores the saved COX2 variable sites. The optional
+--download flag refreshes the inputs from four NCBI RefSeq records.
+We assume that corresponding CDS positions align without gaps.
 Sankoff's recurrence is then run with alphabet {A, C, G, T} and the unit
 cost c(s, t) from Lecture 14.
 
@@ -300,6 +300,19 @@ def choose_site(character_names, taxa, leaf_names):
     return fallback
 
 
+def count_substitutions(results):
+    """Count changes on edges in the one optimal labeling returned per site."""
+    transitions = 0
+    transversions = 0
+    for result in results:
+        for _, _, before, after in result["changes"]:
+            if (before + after) in ("AG", "GA", "CT", "TC"):
+                transitions += 1
+            else:
+                transversions += 1
+    return transitions, transversions
+
+
 def analyze():
     tree_path = "data/biological/tree.nwk"
     csv_path = "data/biological/variable_sites.csv"
@@ -310,6 +323,9 @@ def analyze():
         root = parse_newick(handle.read())
     character_names, taxa = load_characters(csv_path, DNA)
     results, total = sankoff_characters(root, taxa, DNA)
+    transitions, transversions = count_substitutions(results)
+    if transitions + transversions != total:
+        raise ValueError("Traceback changes do not sum to the unit-cost score")
     leaf_names = [leaf.name for leaf in leaves_of(root)]
     chosen = choose_site(character_names, taxa, leaf_names)
     chosen_name = character_names[chosen]
@@ -333,6 +349,8 @@ def analyze():
     lines.append("Cost: c(s, t) = 0 if s = t, and 1 otherwise")
     lines.append("Variable columns: " + str(len(character_names)))
     lines.append("Total parsimony score over variable columns: " + str(total))
+    lines.append("Transitions in the returned labeling: " + str(transitions))
+    lines.append("Transversions in the returned labeling: " + str(transversions))
     lines.append("")
     lines.append("Displayed column: " + chosen_name)
     lines.append("Sankoff score: " + str(chosen_result["score"]))
