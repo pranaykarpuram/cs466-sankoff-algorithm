@@ -49,7 +49,7 @@ and \(\mu(v, s)\) as the minimum number of changes in the subtree rooted at \(v\
 
 The parsimony score of the character is \(\min_s \mu(\mathrm{root}, s)\).
 
-The value \(\mu(v, s)\) depends only on the subtree of \(v\) and on the state at \(v\). Once the children have been solved, every candidate state at \(v\) is a constant-time combination of those child tables. Filling the tables bottom-up therefore gives the optimal score. Filling a full assignment by hand would instead try \(k^{I}\) labelings of the \(I\) internal nodes.
+The value \(\mu(v, s)\) depends only on the subtree of \(v\) and on the state at \(v\). Once the children have been solved, each candidate state at \(v\) requires checking all \(k\) states at each child. Filling the tables bottom-up therefore gives the optimal score. Filling a full assignment by hand would instead try \(k^{I}\) labelings of the \(I\) internal nodes.
 
 Traceback recovers one optimal labeling:
 
@@ -61,7 +61,7 @@ Several internal labelings can share the same score. The program returns one of 
 
 ## Installation
 
-The algorithm uses only the Python standard library. Matplotlib is used for the figures.
+Use Python 3.10 or later (tested with Python 3.12). The Sankoff implementation uses the standard library. Matplotlib draws the figures and Biopython 1.88 provides an independent parsimony check.
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -165,7 +165,7 @@ In the binary experiments \(k = 2\), and a rooted binary tree with \(\ell\) leav
 
 ## Biological demonstration
 
-`biological.py` downloads four RefSeq mitochondrial genomes and takes the annotated COX2 coding sequence from each one:
+By default, `biological.py` uses the saved variable sites from these four RefSeq mitochondrial COX2 sequences.
 
 | Name | Organism | Accession | COX2 location | Protein id |
 | --- | --- | --- | --- | --- |
@@ -186,12 +186,19 @@ Orangutan is the outgroup, then gorilla, then the human-chimpanzee pair. Of the 
 
 COX2 position 42 has states C, C, T, T. Sankoff and exhaustive search both give score 1, and there is one optimal labeling: Root = T, HCG = T, HC = C, with the only change on the edge from HCG to HC. The figure is `results/biological_tree.png`. Every variable column's Sankoff score matches exhaustive search.
 
+### Reproduce the COX2 results
+
+Run both commands from the repository root. They work offline after installation.
+
 ```bash
 python3 biological.py
-python3 biological.py --download
+python3 check_biopython.py
 ```
 
-The second command contacts NCBI and rewrites the FASTA, the variable-site matrix, and `sources.txt`.
+- `biological.py` prints the counts and writes `results/biological_summary.txt`. The returned labeling has **152 transitions** (A ↔ G or C ↔ T) and **20 transversions**. These are changes on tree edges across all sites. They add up to the unit-cost score of **172**. Other optimal labelings can differ.
+- `check_biopython.py` reads the same Newick tree with `rooted=True` and scores all **684** positions in `cox2.fasta` using [Biopython’s Fitch scorer](https://biopython.org/wiki/Phylo) without a cost matrix. It checks the variable-site CSV against the FASTA and compares the scores with our Sankoff implementation. Both totals are **172** and all **152** variable sites agree. A mismatch exits with an error. The script also counts variable third positions (128) and translates the four codons ending at site 225 using the vertebrate mitochondrial code (all leucine).
+
+Only use `python3 biological.py --download` to refresh the inputs from NCBI. It rewrites the FASTA, variable-site matrix and `sources.txt`.
 
 ## Repository layout
 
@@ -200,7 +207,8 @@ sankoff.py            algorithm, Newick parser, CSV reader
 simulate.py           random trees and binary characters
 visualize.py          tree figure for one character
 experiments.py        runtime table and plot
-biological.py         COX2 demonstration
+biological.py         COX2 demonstration and substitution counts
+check_biopython.py    comparison with Biopython Fitch scores
 tests/test_sankoff.py
 data/                 example, simulated, and COX2 inputs
 results/              figures, timings, and text output
@@ -213,6 +221,6 @@ proposal/             submitted project proposal
 - The cost is the unit cost from Lecture 14. A general substitution matrix is not supported.
 - When several labelings are optimal, only one is returned.
 - Maximum parsimony treats every change as equally costly and prefers the history with the fewest changes. It is not a probability model, and a tied or more parsimonious labeling can differ from the true history. The simulation comparison above is an example.
-- The COX2 demo is four species and one gene. Equal CDS length is the reason the columns can be used directly. It is not a gapped multiple alignment, and it is not a reconstruction of cancer progression.
+- The COX2 demo is four species and one gene. We assume corresponding positions line up without gaps. Equal sequence lengths alone do not establish this.
 
 Presentation notes for the December 4 talk are in `PRESENTATION_NOTES.md`.
